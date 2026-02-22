@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careloop</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+color:#333;
+}
+header{
+background:#fff;
+padding:1rem 2rem;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:100;
+}
+select.language{
+padding:6px;
+border-radius:6px;
+}
+section{
+padding:3rem 2rem;
+max-width:1100px;
+margin:auto;
+text-align:center;
+}
+h1,h2{color:white;}
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:2rem;
+margin-top:2rem;
+}
+.service-card{
+background:white;
+padding:1.5rem;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+}
+.service-card:hover{
+transform:translateY(-8px);
+}
+form{
+background:white;
+padding:2rem;
+border-radius:15px;
+max-width:500px;
+margin:2rem auto;
+}
+input,select,textarea{
+width:100%;
+padding:0.8rem;
+margin:0.7rem 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+button{
+background:#667eea;
+color:white;
+padding:0.8rem;
+border:none;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+}
+button:hover{background:#764ba2;}
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.8);
+}
+.modal-content{
+background:white;
+margin:6% auto;
+padding:2rem;
+max-width:500px;
+border-radius:15px;
+position:relative;
+}
+.close{
+position:absolute;
+right:15px;
+top:10px;
+cursor:pointer;
+font-size:22px;
+}
+footer{
+background:#000;
+color:white;
+text-align:center;
+padding:1rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2 id="logoText">Careloop</h2>
+
+<select class="language" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="jp">日本語</option>
+</select>
+</header>
+
+<section>
+<h1 id="welcome">Welcome to Careloop</h1>
+<p id="tagline">Your healthcare partner at home.</p>
+</section>
+
+<section>
+<h2 id="servicesTitle">Our Services</h2>
+
+<div class="services">
+
+<div class="service-card" onclick="openModal('doorstep')">
+<h3 id="doorstepTitle">Doctor at Home</h3>
+<p id="doorstepDesc">Doctor visits your home within 2 hours.</p>
+</div>
+
+<div class="service-card" onclick="openModal('doctor')">
+<h3 id="doctorTitle">Doctor Consultation</h3>
+<p id="doctorDesc">Video or in-person consultation.</p>
+</div>
+
+<div class="service-card" onclick="openModal('physio')">
+<h3 id="physioTitle">Physiotherapy</h3>
+<p id="physioDesc">Home physiotherapy sessions.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 id="contactTitle">Contact Us</h2>
+<p id="contactDetails">
+📞 8838397429 | ✉️ careloop2026@gmail.com
+</p>
+</section>
+
+<section>
+<h2 id="bookTitle">General Booking</h2>
+
+<form id="generalForm">
+<input type="text" id="name" placeholder="Patient Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<input type="text" id="address" placeholder="Address" required>
+<input type="number" id="age" placeholder="Age" required>
+
+<select id="gender" required>
+<option value="">Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<textarea id="details" placeholder="Additional Details"></textarea>
+
+<button type="submit" id="submitBtn">Submit Appointment</button>
+</form>
+
+<div id="response"></div>
+</section>
+
+<!-- Modals -->
+
+<div id="doorstepModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('doorstep')">×</span>
+<h3 id="modalDoorTitle">Doctor at Home</h3>
+</div>
+</div>
+
+<div id="doctorModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('doctor')">×</span>
+<h3 id="modalDoctorTitle">Doctor Consultation</h3>
+</div>
+</div>
+
+<div id="physioModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('physio')">×</span>
+<h3 id="modalPhysioTitle">Physiotherapy</h3>
+</div>
+</div>
+
+<footer>
+<p id="footerText">© 2026 Careloop. All rights reserved.</p>
+</footer>
+
+<script>
+
+function openModal(type){
+document.getElementById(type+"Modal").style.display="block";
+}
+function closeModal(type){
+document.getElementById(type+"Modal").style.display="none";
+}
+window.onclick=function(e){
+if(e.target.classList.contains("modal")){
+e.target.style.display="none";
+}
+}
+
+const translations={
+en:{
+welcome:"Welcome to Careloop",
+tagline:"Your healthcare partner at home.",
+servicesTitle:"Our Services",
+doorstepTitle:"Doctor at Home",
+doorstepDesc:"Doctor visits your home within 2 hours.",
+doctorTitle:"Doctor Consultation",
+doctorDesc:"Video or in-person consultation.",
+physioTitle:"Physiotherapy",
+physioDesc:"Home physiotherapy sessions.",
+contactTitle:"Contact Us",
+bookTitle:"General Booking",
+submitBtn:"Submit Appointment",
+footerText:"© 2026 Careloop. All rights reserved.",
+name:"Patient Name",
+phone:"Phone Number",
+address:"Address",
+age:"Age",
+gender:"Gender",
+details:"Additional Details"
+},
+jp:{
+welcome:"ケアループへようこそ",
+tagline:"ご自宅で受けられる医療サービス。",
+servicesTitle:"サービス内容",
+doorstepTitle:"訪問診療",
+doorstepDesc:"医師が2時間以内にご自宅へ訪問します。",
+doctorTitle:"医師相談",
+doctorDesc:"オンラインまたは対面診療。",
+physioTitle:"理学療法",
+physioDesc:"ご自宅での理学療法セッション。",
+contactTitle:"お問い合わせ",
+bookTitle:"予約フォーム",
+submitBtn:"予約を送信",
+footerText:"© 2026 ケアループ。無断転載禁止。",
+name:"患者名",
+phone:"電話番号",
+address:"住所",
+age:"年齢",
+gender:"性別",
+details:"追加情報"
+}
+};
+
+function changeLanguage(lang){
+const t=translations[lang];
+
+document.getElementById("welcome").innerText=t.welcome;
+document.getElementById("tagline").innerText=t.tagline;
+document.getElementById("servicesTitle").innerText=t.servicesTitle;
+document.getElementById("doorstepTitle").innerText=t.doorstepTitle;
+document.getElementById("doorstepDesc").innerText=t.doorstepDesc;
+document.getElementById("doctorTitle").innerText=t.doctorTitle;
+document.getElementById("doctorDesc").innerText=t.doctorDesc;
+document.getElementById("physioTitle").innerText=t.physioTitle;
+document.getElementById("physioDesc").innerText=t.physioDesc;
+document.getElementById("contactTitle").innerText=t.contactTitle;
+document.getElementById("bookTitle").innerText=t.bookTitle;
+document.getElementById("submitBtn").innerText=t.submitBtn;
+document.getElementById("footerText").innerText=t.footerText;
+
+document.getElementById("name").placeholder=t.name;
+document.getElementById("phone").placeholder=t.phone;
+document.getElementById("address").placeholder=t.address;
+document.getElementById("age").placeholder=t.age;
+document.getElementById("details").placeholder=t.details;
+}
+
+document.getElementById("generalForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("response").innerHTML="<p style='background:#d4edda;padding:10px;border-radius:8px;'>✔ Appointment submitted successfully!</p>";
+this.reset();
+});
+
+</script>
+
+</body>
+</html>
